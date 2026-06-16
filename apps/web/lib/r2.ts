@@ -30,3 +30,9 @@ export async function getSignedUploadUrl(
   });
   return getSignedUrl(r2, command, { expiresIn: 3600 });
 }
+
+export function getPublicUrl(key: string): string {
+  const base = process.env["R2_PUBLIC_URL"];
+  if (base) return `${base.replace(/\/$/, "")}/${key}`;
+  return `https://${process.env["R2_ACCOUNT_ID"]}.r2.cloudflarestorage.com/${BUCKET}/${key}`;
+}

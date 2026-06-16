@@ -4,7 +4,7 @@
 
 :root {
   /* Metallic Platinum design tokens (light, cinematic) */
-  --bg: #c9cad1;
+  --bg: #b7b8c0;
   --surface: rgba(255, 255, 255, 0.52);
   --elevated: rgba(255, 255, 255, 0.68);
   --border: rgba(20, 20, 30, 0.14);
@@ -59,9 +59,10 @@ html {
 body {
   background-color: var(--bg);
   background-image:
-    radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 55%),
-    radial-gradient(140% 100% at 50% 110%, rgba(20, 20, 26, 0.18) 0%, rgba(20, 20, 26, 0) 55%),
-    linear-gradient(180deg, #d2d3d9 0%, #c9cad1 45%, #bcbdc4 100%);
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(150% 110% at 50% 50%, transparent 40%, rgba(10, 10, 14, 0.22) 100%),
+    radial-gradient(140% 100% at 50% 110%, rgba(10, 10, 14, 0.4) 0%, rgba(10, 10, 14, 0) 55%),
+    linear-gradient(180deg, #c0c1c8 0%, #b7b8c0 45%, #98999f 100%);
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-geist-sans), system-ui, sans-serif;

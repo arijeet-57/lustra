@@ -140,7 +140,7 @@ export function MetallicScene() {
 
         {/* Lower environment intensity so the neutral studio HDRI doesn't wash out the golden cast */}
         <Environment preset="studio" environmentIntensity={0.55} resolution={1024} />
-        <fog attach="fog" args={["#c9cad1", 10, 26]} />
+        <fog attach="fog" args={["#b7b8c0", 9, 24]} />
 
         {/* Five-point spread: four corners + top-center, kept off-axis from the camera so nothing overlaps */}
         <SpinningCube position={[-5, 2.4, -4]} scale={2.3} speed={0.216} />
@@ -155,7 +155,7 @@ export function MetallicScene() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 90% at 50% 40%, transparent 35%, rgba(15,15,20,0.16) 100%), linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 75%, var(--bg) 100%)",
+            "radial-gradient(120% 90% at 50% 40%, transparent 24%, rgba(8,8,12,0.4) 100%), linear-gradient(180deg, var(--bg) 0%, transparent 16%, transparent 70%, var(--bg) 100%)",
         }}
       />
     </div>
