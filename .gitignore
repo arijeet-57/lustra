@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+.env
+.env.local
+.env*.local
+prisma/migrations/
+*.log
+.DS_Store

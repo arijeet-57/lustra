@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Metallic Platinum design tokens (light, cinematic) */
+  --bg: #c9cad1;
+  --surface: rgba(255, 255, 255, 0.52);
+  --elevated: rgba(255, 255, 255, 0.68);
+  --border: rgba(20, 20, 30, 0.14);
+  --text: #1a1a20;
+  --muted: #55555f;
+  --silver: #56565f;
+
+  /* Glass highlights */
+  --glass-highlight: rgba(255, 255, 255, 0.75);
+  --glass-sheen: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.1) 35%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  --glass-shadow:
+    0 1px 1px rgba(20, 20, 30, 0.04),
+    0 4px 12px rgba(20, 20, 30, 0.06),
+    0 16px 40px rgba(20, 20, 30, 0.12);
+
+  /* Border radius */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Shadow (cinematic, deeper falloff) */
+  --shadow: 0 30px 90px rgba(15, 15, 22, 0.28), 0 10px 28px rgba(15, 15, 22, 0.14);
+
+  /* Accent gradients */
+  --gradient-silver: linear-gradient(135deg, #4d4d57 0%, #9a9aa4 28%, #f3f3f6 50%, #aeaeb8 72%, #45454d 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.28) 100%);
+
+  /* Metal palette for 3D scene */
+  --metal-1: #6f6f7a;
+  --metal-2: #c4c4cc;
+  --metal-3: #9a9aa4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(140% 100% at 50% 110%, rgba(20, 20, 26, 0.18) 0%, rgba(20, 20, 26, 0) 55%),
+    linear-gradient(180deg, #d2d3d9 0%, #c9cad1 45%, #bcbdc4 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 30, 0.18);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 30, 0.3);
+}
+
+/* Selection */
+::selection {
+  background: rgba(110, 110, 122, 0.2);
+  color: var(--text);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Metallic shine text */
+.text-gradient-silver {
+  background-image: var(--gradient-silver);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism panels — real iOS-style frosted glass: strong vibrancy,
+   a soft floating shadow (not a flat card shadow), and a thin specular
+   edge to sell the idea of a refractive surface, not a tinted box. */
+.glass {
+  position: relative;
+  background-color: var(--surface);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+}
+
+/* Thin bright line along the top edge, like light catching the rim of glass */
+.glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  pointer-events: none;
+}
+
+.glass-strong {
+  background-color: var(--elevated);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+}
